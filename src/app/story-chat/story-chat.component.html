@@ -1,0 +1,28 @@
+<div class="atelier-container">
+  <div class="header">
+    <div class="logo">🦋 Ateliê Borboletei</div>
+    <div class="subtitle">Contadora de Histórias</div>
+  </div>
+
+  <div class="chat-area" #chatBox>
+    @for (msg of displayMessages(); track $index) {
+      <div class="msg-wrapper" [ngClass]="msg.sender">
+        <div class="bubble">
+          {{ msg.text }}
+        </div>
+      </div>
+    }
+    @if (loading()) {
+      <div class="fairy loading">A Fada está escrevendo... ✨</div>
+    }
+  </div>
+
+  <div class="input-container">
+    <input 
+      [(ngModel)]="userInput" 
+      (keyup.enter)="send()" 
+      placeholder="Era uma vez uma borboleta..." 
+      [disabled]="loading()">
+    <button (click)="send()" [disabled]="loading() || !userInput">Mágica!</button>
+  </div>
+</div>
